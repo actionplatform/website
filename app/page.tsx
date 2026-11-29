@@ -1,30 +1,32 @@
-import { ArrowRight, Boxes, Cloud, GitBranch, KeyRound, Puzzle, Rocket, ShieldCheck, Tag, Terminal } from "lucide-react";
+import { ArrowRight, Boxes, Cloud, GitBranch, KeyRound, PackageCheck, Plug, Puzzle, Rocket, ShieldCheck, Tag, Terminal } from "lucide-react";
 import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
-import { DemoPanel, DeploymentsScreen, LandingHeader, ProjectsScreen, ReleasesScreen, Reveal, SecurityScreen, TerminalDemo } from "@/features/landing";
+import { AdoptionScreen, ConnectScreen, DemoPanel, DeploymentsScreen, LandingHeader, ProjectsScreen, ReleasesScreen, Reveal, SecurityScreen, TerminalDemo } from "@/features/landing";
 
 const STRIP = [
   { icon: Boxes, title: "Templates", text: "Start with best practices" },
   { icon: GitBranch, title: "Git flow", text: "Built-in branching and versioning" },
   { icon: Tag, title: "Releases", text: "Automate from commit to release" },
-  { icon: Cloud, title: "Deployments", text: "Ship to your infrastructure" },
+  { icon: Cloud, title: "Deployments", text: "Strategies, targets, live logs" },
 ];
 
 const FEATURES = [
-  { icon: Boxes, title: "Templates", text: "Web APIs, libraries, docs and plugins in seven languages — a repository ready to ship in one click." },
+  { icon: Boxes, title: "Templates", text: "49 templates across web, worker, library, CLI, docs, mobile and desktop, in Python, Node.js, Go, Java, Kotlin, Ruby, PHP, Rust and more." },
   { icon: GitBranch, title: "Git-flow, enforced", text: "Branch kinds, conventional commits and protected branches checked by hooks, CI and the platform alike." },
-  { icon: Tag, title: "Releases", text: "Versions, changelog and tags cut from the platform, the CLI or an AI agent. A deploy always ships a release." },
-  { icon: Cloud, title: "Deploys without keys", text: "Lambda through an OIDC provider and a deploy role in your own AWS account: one stack for the organization, credentials scoped to one app and expiring in an hour, no access key anywhere." },
-  { icon: Rocket, title: "Deploy strategies", text: "Recreate, rolling, blue-green, canary or shadow per deploy, with approval, a bake time, automatic rollback and a live log for every step." },
-  { icon: ShieldCheck, title: "Security", text: "Known vulnerabilities in the npm and Python lockfiles of every app, scanned with OSV and ranked by what is running in production." },
+  { icon: Tag, title: "Releases", text: "Versions, changelog and tags cut from the platform, the CLI or an AI agent. Readiness is checked at the release tag before anything ships." },
+  { icon: PackageCheck, title: "Guided install", text: "Bring existing repositories on in four steps: pick apps, set type, language and CI, review each plan, then open the pull requests." },
+  { icon: Plug, title: "Connection status", text: "Every integration shows Connected, Not authorized or Error, with a Test button. AWS uses an OIDC role in your own account, so no key is stored." },
+  { icon: Cloud, title: "Multiple deploy targets", text: "An app can deploy to several targets: AWS Lambda, Dokploy, or a pipeline dispatched to GitHub Actions or Jenkins, with a pipelines view of every run." },
+  { icon: Rocket, title: "Deploy strategies", text: "Recreate, rolling, blue-green, canary or shadow per deploy. Blue-green takes a block size, an interval and monitoring. Every step has a live log." },
+  { icon: ShieldCheck, title: "Security", text: "Project-wide vulnerabilities ranked fix first: in production, fix available, then severity. Open the fix pull request on GitHub, GitLab or Bitbucket." },
   { icon: Puzzle, title: "Plugins", text: "Deploy targets, overlays, tools and who has access to each service, as Python packages; the platform draws their settings from what they declare." },
-  { icon: Terminal, title: "CLI and MCP", text: "The CLI covers a project's lifecycle: init, release, deploy, rollback, diagnose. MCP, from Claude Code, Codex or Cursor, adds the organization: projects, teams and members." },
+  { icon: Terminal, title: "CLI, MCP and Windows", text: "The CLI is on PyPI and works on Windows with Git for Windows. The MCP server lets Claude Code, Codex or Cursor run projects, releases and deploys." },
 ];
 
 const STEPS = [
-  { n: "01", title: "Connect GitHub", text: "OAuth or a GitHub App — the platform pushes and releases as your organization." },
-  { n: "02", title: "Create an app from a template", text: "Pick the stack, the cloud overlay and the CI; the repository is born with git-flow, quality checks and a health route." },
+  { n: "01", title: "Connect your Git host", text: "GitHub, GitLab or Bitbucket — the platform pushes and releases as your organization." },
+  { n: "02", title: "Create an app from a template", text: "Pick the stack, the cloud overlay and the CI; the repository is born with git-flow, quality checks and a health route. Or install on an existing one." },
   { n: "03", title: "Release, then deploy", text: "Cut 0.0.1 from main, deploy it to a scope. Tear down from the web; roll back and diagnose from the CLI or MCP." },
 ];
 
@@ -40,7 +42,7 @@ export default function Home() {
           <Reveal>
             <span className="inline-flex h-7 items-center rounded-full border border-border px-3 font-mono text-xs text-secondary">open source · self-hosted</span>
             <h1 className="mt-5 max-w-[16ch] text-[38px] font-semibold leading-[1.08] tracking-tight md:text-[52px] xl:text-[60px]">Action Platform</h1>
-            <p className="mt-5 max-w-[52ch] text-base leading-7 text-secondary md:text-lg">Standardize how every project is created, versioned, released, and deployed—from the web, CLI, or an AI agent over MCP.</p>
+            <p className="mt-5 max-w-[52ch] text-base leading-7 text-secondary md:text-lg">Create, version, release, secure and deploy every project with the same rules—from the web, the CLI or an AI agent over MCP.</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href="/docs/start_getting_started/" className="sm:w-auto"><Button size="lg" className="h-12 w-full whitespace-nowrap sm:w-auto">Get started <ArrowRight className="size-4" strokeWidth={2} /></Button></Link>
               <a href="https://github.com/actionplatform/action-platform" target="_blank" rel="noopener noreferrer" className="sm:w-auto"><Button size="lg" variant="outline" className="h-12 w-full whitespace-nowrap sm:w-auto">View on GitHub</Button></a>
@@ -71,7 +73,7 @@ export default function Home() {
             <h2 className="mt-3 max-w-[22ch] text-[28px] font-semibold leading-tight tracking-tight md:text-4xl">Everything between idea and production.</h2>
             <p className="mt-3 max-w-[56ch] text-secondary">The same rules whether a human clicks, a script runs or an agent decides.</p>
           </Reveal>
-          <div className="mt-8 grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4 xl:grid-cols-4">
+          <div className="mt-8 grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4 xl:grid-cols-5">
             {FEATURES.map(({ icon: Icon, title, text }, i) => (
               <Reveal key={title} delay={i * 60}>
                 <article className="h-full rounded-xl border border-border bg-surface p-5 transition-colors hover:border-border-hover">
@@ -88,7 +90,7 @@ export default function Home() {
           <Reveal>
             <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">Deploy</div>
             <h2 className="mt-3 max-w-[22ch] text-[28px] font-semibold leading-tight tracking-tight md:text-4xl">Every deploy ships a release.</h2>
-            <p className="mt-3 max-w-[56ch] text-secondary">The worker checks out the tag, gets credentials for that app alone and runs the target. Pick a strategy, follow the log of each step, and the history says what ran, when, by whom.</p>
+            <p className="mt-3 max-w-[56ch] text-secondary">Readiness is evaluated at the release tag, and the worker ships that tag from an isolated checkout with credentials for that app alone. An app can have several targets, some run by the platform and some dispatched to GitHub Actions or Jenkins. Pick a strategy, follow the live log of each step, and the history says what ran, when, by whom.</p>
           </Reveal>
           <Reveal delay={120} className="mt-8"><DeploymentsScreen /></Reveal>
           <Reveal delay={100} className="mt-4 overflow-hidden rounded-xl border border-border bg-surface">
@@ -104,9 +106,21 @@ export default function Home() {
           <Reveal>
             <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">Security</div>
             <h2 className="mt-3 max-w-[22ch] text-[28px] font-semibold leading-tight tracking-tight md:text-4xl">Fix first what runs in production.</h2>
-            <p className="mt-3 max-w-[56ch] text-secondary">Every app&apos;s lockfile is scanned against OSV. The project&apos;s Security tab ranks vulnerabilities by severity and by the scope that runs them.</p>
+            <p className="mt-3 max-w-[56ch] text-secondary">Lockfiles are scanned against OSV on every push that changes one, plus a daily sweep. The Security tab orders fixes: in production first, then fix available, then severity. Open a fix pull request on GitHub, GitLab or Bitbucket with the lockfile regenerated for npm, pnpm, yarn, poetry or uv, or copy a fix prompt for Claude, Codex, Gemini or any coding agent. A vulnerability is fixed only once the release with the fix is deployed.</p>
           </Reveal>
           <Reveal delay={120} className="mt-8"><SecurityScreen /></Reveal>
+        </section>
+
+        <section className={`${container} pt-16 md:pt-24`}>
+          <Reveal>
+            <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">Adopt and connect</div>
+            <h2 className="mt-3 max-w-[22ch] text-[28px] font-semibold leading-tight tracking-tight md:text-4xl">Bring what you have. See what works.</h2>
+            <p className="mt-3 max-w-[56ch] text-secondary">Install the platform on existing repositories in four steps, with every plan previewed before any pull request opens. Connect shows the real state of each integration, tested on demand.</p>
+          </Reveal>
+          <div className="mt-8 grid grid-cols-1 gap-4 xl:grid-cols-2">
+            <Reveal><AdoptionScreen /></Reveal>
+            <Reveal delay={120}><ConnectScreen /></Reveal>
+          </div>
         </section>
 
         <section className={`${container} pt-16 md:pt-24`}>
