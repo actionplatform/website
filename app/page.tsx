@@ -1,8 +1,8 @@
-import { ArrowRight, Boxes, Cloud, GitBranch, KeyRound, Puzzle, Rocket, Tag, Terminal } from "lucide-react";
+import { ArrowRight, Boxes, Cloud, GitBranch, KeyRound, Puzzle, Rocket, ShieldCheck, Tag, Terminal } from "lucide-react";
 import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
-import { DemoPanel, DeploymentsScreen, LandingHeader, ProjectsScreen, ReleasesScreen, Reveal, TerminalDemo } from "@/features/landing";
+import { DemoPanel, DeploymentsScreen, LandingHeader, ProjectsScreen, ReleasesScreen, Reveal, SecurityScreen, TerminalDemo } from "@/features/landing";
 
 const STRIP = [
   { icon: Boxes, title: "Templates", text: "Start with best practices" },
@@ -16,6 +16,8 @@ const FEATURES = [
   { icon: GitBranch, title: "Git-flow, enforced", text: "Branch kinds, conventional commits and protected branches checked by hooks, CI and the platform alike." },
   { icon: Tag, title: "Releases", text: "Versions, changelog and tags cut from the platform, the CLI or an AI agent. A deploy always ships a release." },
   { icon: Cloud, title: "Deploys without keys", text: "Lambda through an OIDC provider and a deploy role in your own AWS account: one stack for the organization, credentials scoped to one app and expiring in an hour, no access key anywhere." },
+  { icon: Rocket, title: "Deploy strategies", text: "Recreate, rolling, blue-green, canary or shadow per deploy, with approval, a bake time, automatic rollback and a live log for every step." },
+  { icon: ShieldCheck, title: "Security", text: "Known vulnerabilities in the npm and Python lockfiles of every app, scanned with OSV and ranked by what is running in production." },
   { icon: Puzzle, title: "Plugins", text: "Deploy targets, overlays, tools and who has access to each service, as Python packages; the platform draws their settings from what they declare." },
   { icon: Terminal, title: "CLI and MCP", text: "The CLI covers a project's lifecycle: init, release, deploy, rollback, diagnose. MCP, from Claude Code, Codex or Cursor, adds the organization: projects, teams and members." },
 ];
@@ -69,7 +71,7 @@ export default function Home() {
             <h2 className="mt-3 max-w-[22ch] text-[28px] font-semibold leading-tight tracking-tight md:text-4xl">Everything between idea and production.</h2>
             <p className="mt-3 max-w-[56ch] text-secondary">The same rules whether a human clicks, a script runs or an agent decides.</p>
           </Reveal>
-          <div className="mt-8 grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4 xl:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4 xl:grid-cols-4">
             {FEATURES.map(({ icon: Icon, title, text }, i) => (
               <Reveal key={title} delay={i * 60}>
                 <article className="h-full rounded-xl border border-border bg-surface p-5 transition-colors hover:border-border-hover">
@@ -86,7 +88,7 @@ export default function Home() {
           <Reveal>
             <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">Deploy</div>
             <h2 className="mt-3 max-w-[22ch] text-[28px] font-semibold leading-tight tracking-tight md:text-4xl">Every deploy ships a release.</h2>
-            <p className="mt-3 max-w-[56ch] text-secondary">The worker checks out the tag, gets credentials for that app alone and runs the target. The history says what ran, when, by whom.</p>
+            <p className="mt-3 max-w-[56ch] text-secondary">The worker checks out the tag, gets credentials for that app alone and runs the target. Pick a strategy, follow the log of each step, and the history says what ran, when, by whom.</p>
           </Reveal>
           <Reveal delay={120} className="mt-8"><DeploymentsScreen /></Reveal>
           <Reveal delay={100} className="mt-4 overflow-hidden rounded-xl border border-border bg-surface">
@@ -96,6 +98,15 @@ export default function Home() {
             </div>
             <TerminalDemo />
           </Reveal>
+        </section>
+
+        <section className={`${container} pt-16 md:pt-24`}>
+          <Reveal>
+            <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">Security</div>
+            <h2 className="mt-3 max-w-[22ch] text-[28px] font-semibold leading-tight tracking-tight md:text-4xl">Fix first what runs in production.</h2>
+            <p className="mt-3 max-w-[56ch] text-secondary">Every app&apos;s lockfile is scanned against OSV. The project&apos;s Security tab ranks vulnerabilities by severity and by the scope that runs them.</p>
+          </Reveal>
+          <Reveal delay={120} className="mt-8"><SecurityScreen /></Reveal>
         </section>
 
         <section className={`${container} pt-16 md:pt-24`}>
