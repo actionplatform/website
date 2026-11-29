@@ -1,5 +1,6 @@
-import { ArrowLeft, ArrowUpRight, Check, ChevronDown, ChevronRight, Cloud, ExternalLink, FolderGit2, GitBranch, Layers, LayoutDashboard, LayoutTemplate, ListChecks, Loader2, MoreHorizontal, PanelLeftClose, Plug, RefreshCw, Rocket, Settings, Shield, Tag, Target, Users, Workflow } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Check, ClipboardCopy, GitPullRequest, ChevronDown, ChevronRight, Cloud, ExternalLink, FolderGit2, GitBranch, Layers, LayoutDashboard, LayoutTemplate, ListChecks, Loader2, MoreHorizontal, PanelLeftClose, Plug, RefreshCw, Rocket, Settings, Shield, Tag, Target, Users, Workflow } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { Fragment } from "react";
 import type { ReactNode } from "react";
 import { Logo } from "@/components/logo";
 import { Badge } from "@/components/ui/badge";
@@ -140,7 +141,7 @@ function Tabs({ label, tabs, active }: { label: string; tabs: string[]; active: 
 const STRATEGIES = [
   { label: "Recreate", text: "Replace all instances at once." },
   { label: "Rolling", text: "Gradually replace existing instances." },
-  { label: "Blue-Green", text: "Switch traffic between environments." },
+  { label: "Blue-Green", text: "Swap traffic in blocks, on an interval, with monitoring." },
   { label: "Canary", text: "Progressively shift production traffic." },
   { label: "Shadow", text: "Mirror traffic to a new version." },
 ];
@@ -154,6 +155,13 @@ const STEPS = [
   { label: "Shift traffic", weight: 100, note: null, time: "", state: "idle" },
   { label: "Retire old version", weight: null, note: null, time: "", state: "idle" },
 ] as const;
+
+const TARGETS = [
+  { name: "aws/lambda", runner: "platform worker", scopes: "dev · prod" },
+  { name: "dokploy", runner: "platform worker", scopes: "staging" },
+  { name: "github_actions", runner: "dispatched", scopes: "prod-eu" },
+  { name: "jenkins", runner: "dispatched", scopes: "prod-us" },
+];
 
 const LOG = ["$ shift traffic 50% · shop-api:0.0.2", "alias live → 0.0.2 weight 0.5", "health /health 200 ok", "waiting for the next step…"];
 
@@ -219,7 +227,7 @@ export function DeploymentsScreen() {
           <Panel className="hidden xl:block">
             <PanelHeader title="Summary" />
             <div className="divide-y divide-border-subtle text-sm">
-              {[["Target", "aws/lambda"], ["Release", "v0.0.2 · stable"], ["Scope", "dev"], ["Version", "0.0.2"], ["Strategy", "Canary"]].map(([k, v]) => <div key={k} className="flex gap-3 px-4 py-2.5"><span className="w-20 text-secondary">{k}</span><span className="font-mono">{v}</span></div>)}
+              {[["Target", "aws/lambda"], ["Release", "v0.0.2 · stable"], ["Scope", "dev"], ["Version", "0.0.2"], ["Strategy", "Canary"], ["Readiness", "Ready at v0.0.2"]].map(([k, v]) => <div key={k} className="flex gap-3 px-4 py-2.5"><span className="w-20 text-secondary">{k}</span><span className="font-mono">{v}</span></div>)}
             </div>
           </Panel>
         </div>
@@ -238,6 +246,18 @@ export function DeploymentsScreen() {
               </section>
               <ol aria-label="Deployment steps" className="space-y-0.5">{STEPS.map((s, i) => <StepRow key={i} step={s} last={i === STEPS.length - 1} />)}</ol>
             </PanelBody>
+          </Panel>
+          <Panel>
+            <PanelHeader title="Deploy targets" aside={<span className="inline-flex h-8 items-center rounded-md border border-border px-3 text-xs">Add target</span>} />
+            <div className="divide-y divide-border-subtle text-xs">
+              {TARGETS.map((t) => (
+                <div key={t.name} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2.5">
+                  <span className="w-32 shrink-0 font-mono text-sm">{t.name}</span>
+                  <Badge className="h-5 px-1.5 text-[11px]">{t.runner}</Badge>
+                  <span className="text-secondary">{t.scopes}</span>
+                </div>
+              ))}
+            </div>
           </Panel>
           <Panel>
             <PanelHeader title="Deployments" aside={<span className="inline-flex h-8 items-center gap-1.5 rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground"><Rocket className="size-3.5" strokeWidth={1.75} /> New deployment</span>} />
@@ -318,6 +338,7 @@ export function SecurityScreen() {
         </div>
         <div className="flex shrink-0 items-center gap-3">
           <span className="hidden text-[13px] text-secondary sm:block">Last scan 12 min ago · OSV</span>
+          <span className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border px-3 text-sm"><ClipboardCopy className="size-3.5" strokeWidth={1.75} />Copy fix prompt</span>
           <span className="inline-flex h-9 items-center rounded-md border border-border px-3 text-sm">Scan now</span>
         </div>
       </header>
@@ -376,7 +397,23 @@ export function SecurityScreen() {
               <h3 className="text-xs uppercase tracking-wide text-secondary">Fix</h3>
               <p className="text-sm text-foreground/90">Upgrade to <span className="font-mono">0.47.1</span>.</p>
             </section>
-            <div className="flex flex-wrap gap-2"><span className="inline-flex h-9 items-center rounded-md border border-border px-3 text-sm">Accept risk…</span></div>
+            <section className="flex flex-col gap-2">
+              <h3 className="text-xs uppercase tracking-wide text-secondary">Lifecycle</h3>
+              <ol aria-label="Lifecycle" className="flex flex-wrap items-center gap-1.5 text-xs">
+                {["Open", "Fix merged", "Released", "Fixed"].map((l, i) => (
+                  <Fragment key={l}>
+                    {i > 0 && <span aria-hidden className="text-muted-foreground">→</span>}
+                    <li className={cn("rounded-full border px-2 py-0.5", i === 0 ? "border-foreground bg-foreground font-medium text-primary-foreground" : "border-border text-secondary")}>{l}</li>
+                  </Fragment>
+                ))}
+              </ol>
+              <p className="text-xs text-secondary">Fixed only once a release with the fix is deployed.</p>
+            </section>
+            <div className="flex flex-wrap gap-2">
+              <span className="inline-flex h-9 items-center gap-1.5 rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground"><GitPullRequest className="size-3.5" strokeWidth={1.75} />Open fix PR</span>
+              <span className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border px-3 text-sm"><ClipboardCopy className="size-3.5" strokeWidth={1.75} />Copy fix prompt</span>
+              <span className="inline-flex h-9 items-center rounded-md border border-border px-3 text-sm">Accept risk…</span>
+            </div>
           </aside>
         </div>
         <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
@@ -482,6 +519,84 @@ export function ReleasesScreen() {
             <div><div className="mb-1 text-xs text-secondary">Notes (optional)</div><div className="h-14 rounded-md border border-border bg-background px-3 py-2 font-mono text-xs text-muted-foreground">What changed, in your words…</div></div>
           </div>
         </PanelBody>
+      </Panel>
+    </Frame>
+  );
+}
+
+const INTEGRATIONS = [
+  { name: "GitHub", text: "Repositories, pull requests and releases.", state: "Connected", tone: "success" },
+  { name: "AWS", text: "Deploy role assumed through OIDC. No stored keys.", state: "Connected", tone: "success" },
+  { name: "Dokploy", text: "Deploy to your own Dokploy instance.", state: "Error", tone: "danger" },
+  { name: "Jenkins", text: "Dispatch deploys to a Jenkins job.", state: "Not authorized for this organization", tone: "danger" },
+] as const;
+
+export function ConnectScreen() {
+  return (
+    <Frame active="Connect" title="Connect">
+      <div className="text-[26px] font-semibold leading-8">Connect</div>
+      <p className="mb-5 mt-1.5 text-[15px] text-secondary">The services this organization deploys with, and whether each connection works right now.</p>
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+        {INTEGRATIONS.map((i) => (
+          <Panel key={i.name}>
+            <PanelHeader title={i.name} aside={<Badge tone={i.tone} className="max-w-[16rem] truncate">{i.state}</Badge>} />
+            <PanelBody className="space-y-3 text-sm">
+              <p className="text-secondary">{i.text}</p>
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-xs text-muted-foreground">Checked 2 min ago</span>
+                <span className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border px-3 text-xs"><RefreshCw className="size-3.5" strokeWidth={1.75} />Test</span>
+              </div>
+            </PanelBody>
+          </Panel>
+        ))}
+      </div>
+    </Frame>
+  );
+}
+
+const INSTALL_STEPS = [
+  { title: "Choose apps", hint: "3 selected" },
+  { title: "Settings", hint: "type, language, CI" },
+  { title: "Review plans", hint: "3 plans" },
+  { title: "Open pull requests", hint: "nothing merges by itself" },
+];
+
+const INSTALL_APPS = [
+  { name: "shop-api", type: "Web application", language: "python", ci: "github" },
+  { name: "shop-web", type: "Web application", language: "node", ci: "github" },
+  { name: "ledger", type: "Worker", language: "kotlin", ci: "jenkins" },
+];
+
+export function AdoptionScreen() {
+  const select = "flex h-9 items-center justify-between gap-2 rounded-md border border-border bg-background px-3 text-xs";
+  return (
+    <Frame active="Projects" title="shop · Install" expanded>
+      <div className="text-[26px] font-semibold leading-8">shop</div>
+      <p className="mb-5 mt-1.5 text-[15px] text-secondary">Bring existing repositories onto the platform. Nothing changes until you open the pull requests.</p>
+      <nav aria-label="Install steps" className="mb-5">
+        <ol className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {INSTALL_STEPS.map((s, i) => (
+            <li key={s.title} aria-current={i === 1 ? "step" : undefined} className="flex items-center gap-2.5">
+              <span className={cn("flex size-7 shrink-0 items-center justify-center rounded-full border text-xs font-medium", i < 1 ? "border-foreground bg-foreground text-primary-foreground" : i === 1 ? "border-foreground text-foreground" : "border-border text-muted-foreground")}>{i < 1 ? <Check className="size-3.5" strokeWidth={3} /> : i + 1}</span>
+              <span className="min-w-0"><span className={cn("block truncate text-sm", i === 1 ? "font-medium" : "text-secondary")}>{s.title}</span><span className="block truncate text-xs text-muted-foreground">{s.hint}</span></span>
+            </li>
+          ))}
+        </ol>
+      </nav>
+      <Panel>
+        <PanelHeader title="Settings per app" aside={<span className="hidden text-xs text-secondary md:block">Detected from each repository</span>} />
+        <ul className="divide-y divide-border">
+          {INSTALL_APPS.map((a) => (
+            <li key={a.name} className="grid gap-3 px-4 py-3 md:grid-cols-[minmax(0,1fr)_repeat(3,minmax(0,11rem))] md:items-center">
+              <span className="truncate text-sm font-medium">{a.name}</span>
+              {[a.type, a.language, a.ci].map((v) => <div key={v} className={select}><span className="truncate">{v}</span><ChevronDown className="size-3.5 text-secondary" strokeWidth={1.75} /></div>)}
+            </li>
+          ))}
+        </ul>
+        <div className="flex justify-end gap-2 border-t border-border px-4 py-3">
+          <span className="inline-flex h-9 items-center rounded-md border border-border px-3 text-sm">Back</span>
+          <span className="inline-flex h-9 items-center rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground">Preview plans</span>
+        </div>
       </Panel>
     </Frame>
   );
