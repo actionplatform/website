@@ -7,7 +7,7 @@ export function LegalPage({ source }: { source: string }) {
     <div className="min-h-screen bg-background text-foreground">
       <LandingHeader />
 
-      <main className="mx-auto w-full max-w-[1400px] px-5 py-10 md:px-8 md:py-16">
+      <main className="legal mx-auto w-full max-w-[1400px] px-5 py-10 md:px-8 md:py-16">
         <Markdown source={source} />
       </main>
 
