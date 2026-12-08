@@ -19,7 +19,7 @@ The CLI and the MCP server run on your machine. They send nothing to Action Plat
 
 ## A platform you log in to
 
-A platform is a server that stores your organization's data in its own database. Whoever runs that server decides where the data lives. It stores:
+A platform is a server that stores your organization's data in its own database. Whoever runs that server decides where the data lives. Action Platform runs one at cloud.actionplatform.io; any platform you or someone else hosts is run by its operator. A platform stores:
 
 - **Accounts.** Name, email, a password hash (scrypt), the avatar image if any, and sessions with IP address and user agent. With Google sign-in on, the linked Google account.
 - **Organizations.** Name, slug, logo, members and their roles, teams, invitations (email or code host login) and settings such as the Git author name and email.
