@@ -77,7 +77,7 @@ export default function Home() {
         <section className={`${container} grid grid-cols-1 items-center gap-10 pb-12 pt-10 lg:grid-cols-[minmax(0,11fr)_minmax(0,10fr)] lg:gap-12 lg:pb-16 lg:pt-16`}>
           <Reveal>
             <span className="inline-flex h-7 items-center rounded-full border border-border px-3 font-mono text-xs text-secondary">Action Platform · open source · Apache 2.0</span>
-            <h1 className="mt-5 max-w-[17ch] text-[38px] font-semibold leading-[1.08] tracking-tight md:text-[52px] xl:text-[60px]">The open source IDP, big-tech standard.</h1>
+            <h1 className="mt-5 max-w-[17ch] text-[38px] font-semibold leading-[1.08] tracking-tight md:text-[52px] xl:text-[60px]">The open source IDP.</h1>
             <p className="mt-5 max-w-[54ch] text-base leading-7 text-secondary md:text-lg">Golden paths like big tech: templates, enforced git-flow, tagged releases, progressive rollouts, security that counts what is deployed and DORA metrics per team. From the web, the CLI or an AI agent over MCP, on your own servers.</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href="/docs/start_getting_started/" className="sm:w-auto"><Button size="lg" className="h-12 w-full whitespace-nowrap sm:w-auto">Get started <ArrowRight className="size-4" strokeWidth={2} /></Button></Link>
