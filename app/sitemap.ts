@@ -8,6 +8,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: `${SITE}/` },
     { url: `${SITE}/docs/` },
+    { url: `${SITE}/privacy/` },
+    { url: `${SITE}/terms/` },
     ...pagesOf(index).map((p) => ({ url: `${SITE}/docs/${p.slug}/` })),
   ];
 }
