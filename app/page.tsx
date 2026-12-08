@@ -1,7 +1,7 @@
 import { ArrowRight, BarChart3, Boxes, Cloud, GitBranch, GitMerge, KeyRound, PackageCheck, Puzzle, Rocket, Scale, ShieldCheck, Sparkles, Tag, Terminal, Users } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Logo } from "@/components/logo";
+import { SiteFooter } from "@/components/site-footer";
 import { Button } from "@/components/ui/button";
 import {
   AdoptionScreen,
@@ -216,16 +216,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="border-t border-border">
-        <div className={`${container} flex flex-col gap-3 py-8 text-sm text-secondary md:flex-row md:items-center md:justify-between`}>
-          <div className="flex items-center gap-2"><Logo className="size-4" /><span>action-platform</span><span className="text-muted-foreground">· Apache 2.0</span></div>
-          <div className="flex flex-wrap gap-4">
-            <Link href="/docs/" className="hover:text-foreground">Docs</Link>
-            <a href="https://github.com/actionplatform" target="_blank" rel="noopener noreferrer" className="hover:text-foreground">GitHub</a>
-            <a href="https://pypi.org/project/action-platform/" target="_blank" rel="noopener noreferrer" className="hover:text-foreground">PyPI</a>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
