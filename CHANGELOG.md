@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.0.3 — 2026-12-08
+
+### Bug Fixes
+- **legal:** let the privacy and terms content use the full width (#25) (#26)
+
 ## v0.0.2 — 2026-12-08
 
 ### Features
