@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.0.2 — 2026-12-08
+
+### Features
+- **legal:** add /privacy and /terms pages (#23)
+
 ## v0.0.1 — 2026-12-08
 
 ### Features
