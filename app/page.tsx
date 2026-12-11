@@ -1,4 +1,4 @@
-import { ArrowRight, BarChart3, Boxes, Cloud, GitBranch, GitMerge, KeyRound, PackageCheck, Puzzle, Rocket, Scale, ShieldCheck, Sparkles, Tag, Terminal, Users } from "lucide-react";
+import { ArrowRight, BarChart3, Boxes, Cloud, GitBranch, GitMerge, KeyRound, NotebookPen, Package, PackageCheck, Puzzle, Radar, Rocket, Scale, ShieldCheck, Sparkles, Tag, Terminal, UserCheck, Users } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { SiteFooter } from "@/components/site-footer";
@@ -6,9 +6,14 @@ import { Button } from "@/components/ui/button";
 import {
   AdoptionScreen,
   AiSettingsScreen,
+  AppOverviewScreen,
+  ApprovalDetailScreen,
+  ApprovalsScreen,
+  CalendarScreen,
   ChangeRunDialog,
   ChangeRunScreen,
   ConnectScreen,
+  ContextScreen,
   DeliveryScreen,
   DemoPanel,
   DeploymentsTableScreen,
@@ -16,7 +21,11 @@ import {
   LandingHeader,
   OverviewScreen,
   ProjectsScreen,
+  ProtectionDefaultScreen,
+  ProtectionScreen,
+  QualityReportScreen,
   QueuedScreen,
+  RegistryScreen,
   ReleasesScreen,
   Reveal,
   RiskScreen,
@@ -37,7 +46,7 @@ const STRIP = [
 
 const FEATURES = [
   { icon: Boxes, title: "Golden paths", text: "50 templates for web, worker, job, library, CLI, docs, static, mobile and desktop, in Python, Node.js, Go, Java, Kotlin, Ruby, PHP, Rust, C#, Elixir, Scala and Swift." },
-  { icon: GitBranch, title: "Git-flow, enforced", text: "Branch kinds, Conventional Commits and protected branches checked by hooks, CI and the platform. Merges into main come back to develop on their own." },
+  { icon: GitBranch, title: "Git-flow, enforced", text: "Branch kinds, Conventional Commits and protected branches checked by hooks, CI and the platform, and enforced on the code host itself as branch protection. Merges into main come back to develop on their own." },
   { icon: Tag, title: "Releases", text: "Versions, changelog and tags from the web, the CLI or an agent; readiness is checked at the release tag. AI drafts the release notes when you ask." },
   { icon: Rocket, title: "Rollouts", text: "Canary, blue-green, rolling, recreate or shadow. The deployment page shows the traffic split and every step with its log. Deploys to different scopes run in parallel." },
   { icon: Cloud, title: "Deploy targets", text: "AWS Lambda with one overlay for every language, PHP, Rust and C# included; AWS Amplify for static sites; Docker and Dokploy. A template a cloud cannot serve says why." },
@@ -45,9 +54,13 @@ const FEATURES = [
   { icon: ShieldCheck, title: "Security", text: "OSV scans for Python, Node.js, Go, Rust, PHP, Ruby, Java, .NET, Elixir and Swift lockfiles, split into runtime and dev. Fixed once the fix is deployed." },
   { icon: Sparkles, title: "Fix with AI", text: "An agent fixes a finding or a failed run on a draft PR, lets your CI test it and tries up to 3 times. It never merges. Runs on the organization's own API key." },
   { icon: BarChart3, title: "Management dashboard", text: "Today, Overview, Delivery and Risk: DORA metrics, a project scorecard, fix deadlines and governance, scoped to the projects of your teams." },
+  { icon: Package, title: "Registry", text: "Skills, plugins and assets your organization publishes, each scored for quality by a lint, with the targets it installs to: Claude, Codex or an export for ChatGPT." },
+  { icon: UserCheck, title: "Approvals and freezes", text: "A policy decides which deploys, releases, merges and settings changes wait for an approval, and who gives it. Freeze windows hold production deploys; a hotfix release waits for an approval." },
+  { icon: NotebookPen, title: "Context", text: "Short Markdown notes kept on the platform for a project or an app, searchable by title, body and tag, and read or written by an agent through the context tools." },
+  { icon: Radar, title: "Observability", text: "Logs, metrics, traces and alerts of a deployed app, read by an agent through MCP tools." },
   { icon: Users, title: "Per-team roles", text: "Owner, admin or member in the organization; viewer, developer, deployer or maintainer in a team. A project belongs to one team, and only its members see it." },
   { icon: PackageCheck, title: "Adopt what exists", text: "Guided install for existing repositories, with AI suggestions for each app's settings. Change the settings of installed apps, and move an app between projects with its history." },
-  { icon: Terminal, title: "CLI and MCP", text: "A CLI grouped by context, on PyPI and on Windows. 106 remote MCP tools let Claude Code, Codex or Cursor run insights, change runs, Fix with AI and more." },
+  { icon: Terminal, title: "CLI and MCP", text: "A CLI grouped by context, on PyPI and on Windows. The remote MCP server (0.82.0) groups its tools by domain: hub, context, observability, insights, change runs, Fix with AI and more. capabilities lists them, and feedback_send reports a problem with the platform itself." },
 ];
 
 const STEPS = [
@@ -123,6 +136,29 @@ export default function Home() {
           <Reveal delay={120} className="mt-8"><OverviewScreen /></Reveal>
           <Reveal className="mt-4"><DeliveryScreen /></Reveal>
           <Reveal className="mt-4"><RiskScreen /></Reveal>
+        </section>
+
+        <section id="app" className={`${container} pt-16 md:pt-24`}>
+          <Heading kicker="Apps" title="One overview per app, with its notes next to it.">The Overview shows the branch, version, latest tag and deploy targets, the repository health, the current branch with its CI run and pull request, the recent deployments and releases, and a Readiness panel: branch protection, deploy approval and the freeze windows that reach the app. The Context tab keeps short Markdown notes for the app or its project, with search and tags.</Heading>
+          <Reveal delay={120} className="mt-8"><AppOverviewScreen /></Reveal>
+          <Reveal className="mt-4"><ContextScreen /></Reveal>
+        </section>
+
+        <section id="registry" className={`${container} pt-16 md:pt-24`}>
+          <Heading kicker="Registry" title="Skills, plugins and assets, scored before they ship.">The Registry lists what your organization publishes. Each package shows its kind, version, scope, a quality score and the targets it installs to. Lint a folder before you publish: a rule that blocks stops the publish, advice only lowers the score, and every finding says how to fix it. Skills, plugins and assets can be searched, published and installed by an agent too.</Heading>
+          <Reveal delay={120} className="mt-8"><RegistryScreen /></Reveal>
+          <Reveal className="mt-4"><QualityReportScreen /></Reveal>
+        </section>
+
+        <section id="governance" className={`${container} pt-16 md:pt-24`}>
+          <Heading kicker="Approvals, freezes and protection" title="Who decides, when production is closed, what the host enforces.">An approval policy says which actions wait for a decision: deploys, rollbacks, releases, merges, team membership and app settings. Approvers are named by team role, and each request shows the readiness checks and the dry run it will run. The Calendar shows production deploys next to the freeze windows that hold them; a hotfix release still goes out, after an approval. Branch protection puts git-flow on the code host itself, rule by rule, and says which ones the host really enforces.</Heading>
+          <div className="mt-8 grid grid-cols-1 gap-4 xl:grid-cols-2">
+            <Reveal><ApprovalsScreen /></Reveal>
+            <Reveal delay={120}><CalendarScreen /></Reveal>
+          </div>
+          <Reveal className="mt-4"><ApprovalDetailScreen /></Reveal>
+          <Reveal className="mt-4"><ProtectionScreen /></Reveal>
+          <Reveal className="mt-4"><ProtectionDefaultScreen /></Reveal>
         </section>
 
         <section id="deploy" className={`${container} pt-16 md:pt-24`}>

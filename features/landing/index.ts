@@ -7,3 +7,6 @@ export { DeliveryScreen, OverviewScreen, RiskScreen } from "./insights-screens";
 export { ChangeRunDialog, ChangeRunScreen } from "./change-screens";
 export { AiSettingsScreen, FixWithAiDialog } from "./ai-screens";
 export { RolesScreen, TeamScreen } from "./team-screens";
+export { RegistryScreen, QualityReportScreen } from "./registry-screens";
+export { AppOverviewScreen, ContextScreen } from "./app-screens";
+export { ApprovalDetailScreen, ApprovalsScreen, CalendarScreen, ProtectionDefaultScreen, ProtectionScreen } from "./governance-screens";

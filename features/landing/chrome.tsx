@@ -1,4 +1,4 @@
-import { ArrowLeft, Cloud, ExternalLink, FolderGit2, GitBranch, LayoutDashboard, LayoutTemplate, MoreHorizontal, PanelLeftClose, Plug, RefreshCw, Rocket, Settings, Shield, Target, Users, Workflow } from "lucide-react";
+import { ArrowLeft, CalendarDays, ClipboardCheck, Cloud, ExternalLink, FolderGit2, GitBranch, LayoutDashboard, LayoutTemplate, MoreHorizontal, NotebookPen, Package, PanelLeftClose, Plug, RefreshCw, Rocket, Scale, Settings, Shield, Target, Users, Workflow } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { Logo } from "@/components/logo";
@@ -10,6 +10,10 @@ const DESTINATIONS: Destination[] = [
   { label: "Dashboard", short: "Home", icon: LayoutDashboard, group: "Workspace" },
   { label: "Projects", short: "Projects", icon: FolderGit2, group: "Workspace" },
   { label: "Templates", short: "Templates", icon: LayoutTemplate, group: "Workspace" },
+  { label: "Registry", short: "Registry", icon: Package, group: "Workspace" },
+  { label: "Approvals", short: "Approvals", icon: ClipboardCheck, group: "Governance" },
+  { label: "Policies", short: "Policies", icon: Scale, group: "Governance" },
+  { label: "Calendar", short: "Calendar", icon: CalendarDays, group: "Governance" },
   { label: "Connect", short: "Connect", icon: Plug, group: "Integrations" },
   { label: "Team", short: "Team", icon: Users, group: "Organization" },
   { label: "Settings", short: "Settings", icon: Settings, group: "Organization" },
@@ -29,6 +33,7 @@ const APP_ITEMS: { label: string; icon: LucideIcon }[] = [
   { label: "Scopes", icon: Target },
   { label: "Deployments", icon: Cloud },
   { label: "Pipelines", icon: Workflow },
+  { label: "Context", icon: NotebookPen },
   { label: "Settings", icon: Settings },
 ];
 
@@ -118,6 +123,21 @@ export function AppHeader({ project, app, labels, synced = "Last synced 4 min ag
           <span className="flex size-[38px] items-center justify-center rounded-[7px] border border-[#303030] text-secondary"><MoreHorizontal className="size-[18px]" strokeWidth={1.75} /></span>
         </div>
       </div>
+    </header>
+  );
+}
+
+export function PageTitle({ title, description, badge, actions }: { title: string; description?: string; badge?: ReactNode; actions?: ReactNode }) {
+  return (
+    <header className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+      <div className="min-w-0">
+        <div className="flex items-center gap-3">
+          <div className="text-[28px] font-semibold leading-9 md:text-[34px] md:leading-[42px]">{title}</div>
+          {badge}
+        </div>
+        {description && <p className="mt-1 max-w-[70ch] text-[15px] text-secondary">{description}</p>}
+      </div>
+      {actions}
     </header>
   );
 }
