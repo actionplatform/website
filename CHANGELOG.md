@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.1.0 — 2026-12-11
+
+### Features
+- **landing:** show the new product screens and match platform 0.82.0 (#29)
+
 ## v0.0.3 — 2026-12-08
 
 ### Bug Fixes
