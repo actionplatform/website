@@ -91,7 +91,7 @@ export default function Home() {
           <Reveal>
             <span className="inline-flex h-7 items-center rounded-full border border-border px-3 font-mono text-xs text-secondary">Action Platform · open source · Apache 2.0</span>
             <h1 className="mt-5 max-w-[17ch] text-[38px] font-semibold leading-[1.08] tracking-tight md:text-[52px] xl:text-[60px]">The open source IDP.</h1>
-            <p className="mt-5 max-w-[54ch] text-base leading-7 text-secondary md:text-lg">Golden paths like big tech: templates, enforced git-flow, tagged releases, progressive rollouts, security that counts what is deployed and DORA metrics per team. From the web, the CLI or an AI agent over MCP, on your own servers.</p>
+            <p className="mt-5 max-w-[54ch] text-base leading-7 text-secondary md:text-lg">Golden paths: templates, enforced git-flow, tagged releases, progressive rollouts, security that counts what is deployed and DORA metrics per team. From the web, the CLI or an AI agent over MCP, on your own servers.</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href="/docs/start_getting_started/" className="sm:w-auto"><Button size="lg" className="h-12 w-full whitespace-nowrap sm:w-auto">Get started <ArrowRight className="size-4" strokeWidth={2} /></Button></Link>
               <a href="https://github.com/actionplatform/action-platform" target="_blank" rel="noopener noreferrer" className="sm:w-auto"><Button size="lg" variant="outline" className="h-12 w-full whitespace-nowrap sm:w-auto">View on GitHub</Button></a>

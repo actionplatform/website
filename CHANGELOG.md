@@ -18,7 +18,7 @@
 ## v0.0.1 — 2026-12-08
 
 ### Features
-- **landing:** open source IDP, big-tech standard, with mocks of the current screens (#17)
+- **landing:** open source IDP, with mocks of the current screens (#17)
 - **landing:** show security fixes, guided install, connection status and deploy targets (#13) (#14)
 - **landing:** mock screens follow the icon rail, app header, Security tab and deploy strategies (#9) (#10)
 - **seo:** sitemap.xml with every docs page, and robots.txt
@@ -30,7 +30,7 @@
 - landing page — header, hero with the New project panel, feature strip, workflow, deploy and steps sections; static export for GitHub Pages
 
 ### Bug Fixes
-- **landing:** drop "big-tech standard" from the headline (#19)
+- **landing:** tighten the headline (#19)
 - **landing:** claims and mock screens match the platform (#6)
 - **landing:** the Projects screen lists projects in rows — no truncated names or wrapped metadata inside the frame
 - **pages:** basePath /website for GitHub Pages
